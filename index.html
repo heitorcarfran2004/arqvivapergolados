@@ -1,0 +1,1024 @@
+<!doctype html>
+<!-- LP "50 Projetos de Pergolados de Madeira" (slug pergolados-madeira). PT-BR, mobile primeiro, Meta Ads, público leigo.
+     Montada em 28/11/2026. A mecânica (preço num lugar só, botões com UTMs, back redirect, depoimentos escondidos,
+     seletor do gateway) vem de funis/orixas-kids, que herdou do Caminho de Mesa. O visual é próprio: madeira, verde de
+     quintal e o amarelo das páginas do e-book. Fontes Barlow Condensed + Inter, locais em fonts/.
+     Copy: entregaveis/pergolados/copy/BASE-COPY-2026-11-28.md (One Belief, "as 4 medidas que ninguém te fala", objeções)
+     e equipe/publico/pergolados/ESTUDO.md (frases do público). Produto: entregaveis/pergolados/OFERTA.md + NOVOS-31-50.md.
+     IMAGENS: só páginas REAIS do entregável (Downloads\Pergolados\Entregável v4), recortadas por _geracao/imagens.cjs. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TROCAR-CASHFLOW: quando o Heitor criar a oferta no CashFlow, o script de rastreio entra aqui (igual ao orixas-kids). -->
+
+<!-- ============================================================
+     O QUE TROCAR ANTES DE SUBIR (tudo aqui em cima)
+       1. PRECO       -> window.PRECO (R$ 17,90, o dos criativos).
+       2. CHECKOUT    -> window.CHECKOUT_URL (ainda não existe: "#checkout" faz o botão avisar em vez de ir).
+       3. PIXEL META  -> window.PIXEL_META_ID (enquanto tiver TROCAR, o pixel não carrega).
+       4. UTMIFY      -> window.UTMIFY_ID     (enquanto tiver TROCAR, a UTMify não carrega).
+       5. SAÍDA       -> window.LINK_SAIDA (back redirect; vazio = desligado, porque não há promo.html nem preço de saída).
+     ============================================================ -->
+<script>
+  window.PRECO = '17,90';
+  window.CHECKOUT_URL = '#checkout';              // TROCAR pelo link do checkout (ex.: https://pay.wiapy.com/XXXX)
+  window.PIXEL_META_ID = '30008683378737290';
+  window.UTMIFY_ID = 'TROCAR-UTMIFY-ID';
+  window.LINK_SAIDA = '';                          // ex.: 'promo.html' quando existir a oferta de saída
+</script>
+
+<!-- Pixel da Meta: só liga quando o ID for real -->
+<script>
+  if (window.PIXEL_META_ID.indexOf('TROCAR') === -1) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PIXEL_META_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+<!-- UTMify (pixel + repasse de UTMs): o pixel só liga com ID real; o repasse de UTMs liga sempre -->
+<script>
+  if (window.UTMIFY_ID.indexOf('TROCAR') === -1) {
+    window.pixelId = window.UTMIFY_ID;
+    var a = document.createElement('script'); a.async = true; a.defer = true;
+    a.src = 'https://cdn.utmify.com.br/scripts/pixel/pixel.js'; document.head.appendChild(a);
+  }
+  var u = document.createElement('script'); u.async = true; u.defer = true;
+  u.src = 'https://cdn.utmify.com.br/scripts/utms/latest.js';
+  u.setAttribute('data-utmify-prevent-xcod-sck', ''); u.setAttribute('data-utmify-prevent-subids', '');
+  document.head.appendChild(u);
+</script>
+
+<title>50 Pergolados de Madeira · a medida de cada peça e quanto custa</title>
+<meta name="description" content="50 projetos de pergolado de madeira com a medida de cada peça, o que comprar e quanto custa, com e sem carpinteiro. Para você fazer ou levar ao carpinteiro. E-book em PDF.">
+<meta name="theme-color" content="#12301F">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="50 Pergolados de Madeira com a medida de cada peça">
+<meta property="og:description" content="O que comprar, a tabela de corte pro madeireiro e quanto custa, com e sem carpinteiro.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%2312301F%22/%3E%3Cpath d=%22M14 22h36M14 30h36M20 22v28M44 22v28%22 stroke=%22%23F4C21B%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/barlowc-800-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="img/paginas/P01-1.webp">
+
+<!-- back redirect + botões de compra (mesma mecânica do orixas-kids / Caminho de Mesa) -->
+<script>
+  window.__indoParaCheckout = false;
+  (function () {
+    if (!window.LINK_SAIDA) return;
+    var url = window.LINK_SAIDA.trim() + (window.LINK_SAIDA.indexOf('?') > 0 ? '&' : '?') + document.location.search.replace('?', '');
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    window.addEventListener('popstate', function () {
+      if (window.__indoParaCheckout) return;
+      setTimeout(function () { location.href = url; }, 1);
+    });
+  })();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // preço: um lugar só (window.PRECO)
+    document.querySelectorAll('[data-preco]').forEach(function (el) { el.textContent = window.PRECO; });
+
+    // botões de compra: link do CHECKOUT_URL + UTMs da URL. Enquanto não for um link de verdade, avisam.
+    var q = new URLSearchParams(location.search);
+    var real = /^https?:/.test(window.CHECKOUT_URL);
+    var comUtm = function (link) { if (/^https?:/.test(link)) { var u = new URL(link); q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); }); link = u.toString(); } return link; };
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      a.setAttribute('href', comUtm(window.CHECKOUT_URL));
+      a.addEventListener('click', function (e) {
+        if (!real) {
+          e.preventDefault();
+          alert('Link de checkout ainda não configurado (window.CHECKOUT_URL, no topo do index.html).');
+          return;
+        }
+        window.__indoParaCheckout = true;
+        if (window.fbq) fbq('track', 'InitiateCheckout');
+      });
+    });
+    // ESTE SELETOR ANDA JUNTO COM O GATEWAY (Wiapy). Trocou de gateway, troca aqui.
+    document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) {
+      a.addEventListener('click', function () { window.__indoParaCheckout = true; });
+    });
+    // âncoras internas por scroll programático: não mexem no histórico (não disparam a saída)
+    document.querySelectorAll('.ir-oferta,.ir-ancora').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var alvo = document.getElementById((b.getAttribute('href') || '#oferta').slice(1) || 'oferta');
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+</script>
+
+<style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlowc-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlowc-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlowc-800-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlowc-800-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ============================================================
+   IDENTIDADE: madeira + verde de quintal + o amarelo das páginas do e-book (o mesmo do "001" e do "quanto custa").
+   ============================================================ */
+:root{
+  --verde-900:#12301F; --verde-800:#173B27; --verde-700:#1E4A30; --verde-500:#3C7A4E; --folha:#7DB35F;
+  --madeira-800:#5A3517; --madeira-700:#7A4A22; --madeira-500:#B5773D; --madeira-300:#DDB37E; --madeira-100:#F3E3CB;
+  --creme:#F6F0E3; --papel:#FFFDF8; --amarelo:#F4C21B; --amarelo-escuro:#D9A600;
+  --tinta:#1D241F; --cinza:#5B655D; --linha:#E2D8C4; --vermelho:#B7412E;
+  --raio:16px; --sombra:0 10px 30px rgba(18,48,31,.16); --sombra-forte:0 18px 40px rgba(0,0,0,.35);
+  --titulo:'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; --texto:'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--texto);font-size:17px;line-height:1.55;color:var(--tinta);background:var(--creme);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px}
+.estreito{max-width:720px}
+section{padding:56px 0}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;line-height:1.02;letter-spacing:.2px}
+h2{font-size:clamp(32px,8.4vw,50px);text-transform:uppercase;margin-bottom:14px}
+h2 em,h1 em{font-style:normal;color:var(--amarelo)}
+.claro h2 em{color:var(--madeira-700)}
+h3{font-size:24px;text-transform:uppercase}
+p+p{margin-top:12px}
+.rotulo{display:inline-block;font-family:var(--titulo);font-weight:700;font-size:15px;letter-spacing:1.4px;text-transform:uppercase;
+  background:var(--amarelo);color:var(--verde-900);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.sub{font-size:18px;color:var(--cinza);max-width:620px}
+.centro{text-align:center}.centro .sub{margin-left:auto;margin-right:auto}
+.ico{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* fundo verde-escuro com tábua de madeira no rodapé da seção */
+.verde{background:var(--verde-900);color:#F3F6EF}
+.verde .sub{color:#C9D6C9}
+.madeira{background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(180deg, #A36A36 0 54px, #6E4220 54px 57px);
+  color:#fff}
+
+/* botão */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--titulo);font-weight:800;font-size:24px;
+  text-transform:uppercase;letter-spacing:.4px;text-decoration:none;color:var(--verde-900);background:var(--amarelo);
+  padding:17px 28px;border-radius:14px;box-shadow:0 6px 0 var(--amarelo-escuro),0 12px 24px rgba(0,0,0,.25);
+  transition:transform .12s, box-shadow .12s;border:0;cursor:pointer;text-align:center;line-height:1.05}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--amarelo-escuro),0 6px 12px rgba(0,0,0,.2)}
+.btn.full{width:100%}
+.btn .ico{width:22px;height:22px}
+.pulsa{animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.pulsa{animation:none}html{scroll-behavior:auto}}
+
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:16px;font-size:14px;color:#C9D6C9}
+.selos span{display:inline-flex;align-items:center;gap:6px}
+.claro .selos{color:var(--cinza)}
+
+/* faixa do topo */
+.faixa{background:var(--amarelo);color:var(--verde-900);font-weight:700;font-size:13.5px;text-align:center;padding:8px 12px;line-height:1.3}
+.faixa b{font-weight:800}
+
+/* ============ HERO ============ */
+.hero{padding:30px 0 44px;background:
+  radial-gradient(120% 60% at 50% 0%, #24563A 0%, var(--verde-900) 62%)}
+.hero h1{font-size:clamp(38px,10.6vw,66px);text-transform:uppercase;margin:2px 0 14px}
+.hero .sub{color:#D6E2D4;font-size:17.5px}
+.preco-hero{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto 6px;flex-wrap:wrap}
+.preco-hero .valor{font-family:var(--titulo);font-weight:800;font-size:46px;color:var(--amarelo);line-height:1}
+.preco-hero .valor small{font-size:24px}
+.preco-hero .obs{font-size:14px;color:#C9D6C9;text-align:left;line-height:1.3}
+.hero .btn{margin-top:12px}
+
+/* mockup das 2 páginas em cima de uma bancada de madeira */
+.bancada{position:relative;margin:24px -16px 0;padding:26px 16px 34px;border-radius:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0) 30%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(180deg, #A86E39 0 62px, #73451F 62px 65px)}
+.folhas{position:relative;max-width:620px;margin:0 auto;aspect-ratio:1536/1180}
+.folha{position:absolute;width:86%;border-radius:6px;overflow:hidden;background:#fff;box-shadow:var(--sombra-forte);border:5px solid #fff}
+.folha img{width:100%;height:auto}
+.folha.f2{right:0;top:0;transform:rotate(3deg)}
+.folha.f1{left:0;bottom:0;transform:rotate(-2.5deg)}
+.etq{position:absolute;z-index:3;font-family:var(--titulo);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.5px;
+  background:var(--amarelo);color:var(--verde-900);padding:5px 10px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.etq.e1{left:6px;bottom:-12px}.etq.e2{right:6px;top:-12px}
+
+/* ============ DOR ============ */
+.dor{background:var(--papel)}
+.dores{display:grid;gap:14px;margin-top:24px}
+.dor-card{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:18px 18px 16px;box-shadow:0 4px 14px rgba(18,48,31,.06)}
+.dor-card h3{display:flex;align-items:center;gap:10px;font-size:25px;color:var(--verde-900);margin-bottom:6px}
+.dor-card h3 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--madeira-100);color:var(--madeira-700);font-size:20px;flex:none}
+.coment{margin-top:12px;background:var(--creme);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14.5px;color:#3E463F;position:relative}
+.coment::before{content:"";position:absolute;left:12px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--creme)}
+.coment b{display:block;font-size:12px;color:var(--cinza);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px}
+.virada{margin-top:26px;background:var(--verde-900);color:#fff;border-radius:var(--raio);padding:22px 20px;text-align:center}
+.virada p{font-family:var(--titulo);font-weight:800;font-size:clamp(26px,6.8vw,36px);line-height:1.08;text-transform:uppercase}
+.virada p em{font-style:normal;color:var(--amarelo)}
+
+/* ============ AS 4 MEDIDAS ============ */
+.medidas{background:var(--verde-800)}
+.med-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.med{background:var(--papel);color:var(--tinta);border-radius:var(--raio);padding:16px 14px;position:relative;overflow:hidden}
+.med .n{font-family:var(--titulo);font-weight:800;font-size:58px;line-height:.85;color:var(--amarelo);-webkit-text-stroke:1.5px var(--verde-900);paint-order:stroke}
+.med h3{font-size:21px;color:var(--verde-900);margin:6px 0 6px}
+.med p{font-size:14.5px;line-height:1.4;color:#3C443D}
+.med .ex{display:block;margin-top:8px;font-weight:700;color:var(--madeira-700);font-size:14px}
+.nota{font-size:13.5px;color:#BFD0BF;margin-top:14px}
+.claro .nota{color:var(--cinza)}
+
+/* ============ AS 2 PÁGINAS ============ */
+.paginas{background:var(--creme)}
+.abas{display:flex;gap:8px;margin:22px 0 14px;background:#E9DFCB;padding:5px;border-radius:14px}
+.aba{flex:1;font-family:var(--titulo);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.3px;border:0;cursor:pointer;
+  background:transparent;color:var(--madeira-800);padding:11px 8px;border-radius:10px;line-height:1.05}
+.aba small{display:block;font-family:var(--texto);font-weight:600;font-size:11.5px;text-transform:none;letter-spacing:0;opacity:.85}
+.aba[aria-selected="true"]{background:var(--verde-900);color:#fff;box-shadow:0 4px 10px rgba(18,48,31,.25)}
+.painel[hidden]{display:none}
+.pagina-inteira{position:relative;display:block;width:100%;border:0;padding:0;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in;
+  box-shadow:var(--sombra);outline:6px solid #fff}
+.pagina-inteira img{width:100%;height:auto}
+.lupa{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(18,48,31,.92);color:#fff;
+  font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px}
+.lista-pag{display:grid;gap:10px;margin-top:22px}
+.item-pag{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;border:1px solid var(--linha)}
+.item-pag .ico{color:var(--verde-500);width:22px;height:22px;margin-top:2px}
+.item-pag b{color:var(--verde-900)}
+.zooms{display:grid;gap:14px;margin-top:22px}
+.zoom{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 4px 14px rgba(18,48,31,.06)}
+.zoom button{display:block;width:100%;border:0;padding:0;background:#fff;cursor:zoom-in}
+.zoom img{width:100%;height:auto}
+.zoom figcaption{padding:10px 14px 12px;font-size:14.5px;color:#3E463F;border-top:1px solid var(--linha)}
+.zoom figcaption b{color:var(--verde-900)}
+.mais-pag{margin-top:34px}
+.mais-pag h3{color:var(--verde-900);font-size:26px;margin-bottom:6px}
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 18px;margin:0 -16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.trilho .pg{flex:0 0 84%;max-width:460px;scroll-snap-align:center}
+.trilho .pg button{display:block;width:100%;border:0;padding:0;background:#fff;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:var(--sombra);outline:4px solid #fff}
+.trilho .pg span{display:block;font-size:13px;color:var(--cinza);margin-top:8px;text-align:center}
+.dica-arraste{font-size:13px;color:var(--cinza);text-align:center}
+
+/* ============ GALERIA DOS 50 ============ */
+.galeria{background:var(--papel)}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;margin:18px -16px 6px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;font:700 14px var(--texto);border:1.5px solid var(--linha);background:#fff;color:var(--verde-900);padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.filtro[aria-pressed="true"]{background:var(--verde-900);border-color:var(--verde-900);color:#fff}
+.filtro .q{opacity:.7;font-weight:600}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.proj{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--linha);display:flex;flex-direction:column}
+.proj .foto{position:relative;aspect-ratio:654/420;background:var(--madeira-100)}
+.proj .foto img{width:100%;height:100%;object-fit:cover}
+.proj .foto .nn{position:absolute;left:6px;top:6px;font-family:var(--titulo);font-weight:800;font-size:17px;background:var(--amarelo);color:var(--verde-900);padding:1px 7px;border-radius:6px}
+.proj .sem-foto{display:grid;place-items:center;height:100%;color:var(--madeira-700);
+  background:repeating-linear-gradient(180deg,#EAD5B4 0 22px,#DFC49C 22px 24px)}
+.proj .sem-foto svg{width:46%;height:auto;opacity:.75}
+.proj .info{padding:9px 10px 11px;display:flex;flex-direction:column;gap:4px;flex:1}
+.proj .nome{font-family:var(--titulo);font-weight:800;font-size:18px;line-height:1.02;text-transform:uppercase;color:var(--verde-900)}
+.proj .tam{font-size:12.5px;color:var(--cinza)}
+.proj .selo{align-self:flex-start;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:3px 7px;border-radius:6px}
+.selo.sombra{background:#E4F1DA;color:#2F6A2B}
+.selo.coberto{background:#DDE9F4;color:#1F4E79}
+.proj .custo{margin-top:auto;font-size:12.5px;color:#3E463F}
+.proj .custo b{color:var(--madeira-700);white-space:nowrap}
+.proj[hidden]{display:none}
+.ver-todos{margin:16px auto 0;display:flex}
+.btn-sec{font:800 16px var(--texto);background:#fff;color:var(--verde-900);border:2px solid var(--verde-900);border-radius:12px;padding:12px 18px;cursor:pointer;margin-left:auto;margin-right:auto}
+
+/* ============ QUANTO CUSTA ============ */
+.custa{background:var(--verde-900)}
+.custa-box{display:grid;gap:18px;margin-top:22px}
+.custa-img{border-radius:14px;overflow:hidden;box-shadow:var(--sombra-forte);max-width:360px;margin:0 auto;border:4px solid #fff;background:#fff}
+.custa-img button{border:0;padding:0;display:block;width:100%;cursor:zoom-in;background:none}
+.barras{background:var(--verde-800);border-radius:var(--raio);padding:18px 16px}
+.barras h3{font-size:22px;color:#fff;margin-bottom:12px}
+.barra{margin-top:12px}
+.barra .rot{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#D6E2D4;margin-bottom:5px}
+.barra .rot b{color:#fff;font-size:16px;white-space:nowrap}
+.barra .trilha{height:16px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.barra .enche{height:100%;border-radius:999px}
+.b1 .enche{width:100%;background:var(--vermelho)}
+.b2 .enche{width:68.6%;background:var(--madeira-500)}
+.b3 .enche{width:27.1%;background:var(--amarelo)}
+.cada{margin-top:30px}
+.cada h3{color:#fff;font-size:24px;margin-bottom:4px}
+.mini-custos{display:flex;gap:12px;overflow-x:auto;padding:12px 16px 14px;margin:0 -16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.mini-custos figure{flex:0 0 62%;max-width:250px;scroll-snap-align:center}
+.mini-custos img{border-radius:10px;border:3px solid #fff;background:#fff}
+.mini-custos figcaption{font-size:13px;color:#C9D6C9;margin-top:6px;text-align:center;line-height:1.3}
+.destaque-barato{margin-top:20px;display:flex;gap:14px;align-items:center;background:var(--amarelo);color:var(--verde-900);border-radius:var(--raio);padding:16px}
+.destaque-barato .big{font-family:var(--titulo);font-weight:800;font-size:40px;line-height:.9;flex:none}
+.destaque-barato p{font-size:15px;line-height:1.35;font-weight:600}
+
+/* ============ E SE CHOVER ============ */
+.chuva{background:var(--creme)}
+.balao{background:#fff;border-radius:18px 18px 18px 4px;padding:14px 16px;box-shadow:var(--sombra);max-width:430px;margin:18px auto 0;display:flex;gap:12px;align-items:flex-start}
+.balao .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#F2B8A2,#D98C6E);flex:none}
+.balao .tx{font-size:16px}
+.balao .tx b{display:block;font-size:13px}
+.balao .tx small{display:block;font-size:12px;color:var(--cinza);margin-top:4px}
+.resposta{margin-top:20px;font-size:18px;text-align:center}
+.resposta strong{color:var(--verde-900)}
+.dois-selos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.selo-card{border-radius:var(--raio);padding:16px 14px;color:var(--verde-900)}
+.selo-card.s1{background:#E4F1DA}.selo-card.s2{background:#DDE9F4;color:#173A5C}
+.selo-card .t,.selo-card .q{display:block}
+.selo-card .t{font-family:var(--titulo);font-weight:800;font-size:22px;text-transform:uppercase;line-height:1}
+.selo-card .q{font-family:var(--titulo);font-weight:800;font-size:46px;line-height:1;margin:6px 0 2px}
+.selo-card p{font-size:14px;line-height:1.35}
+.cobs{display:grid;gap:10px;margin-top:22px}
+.cob{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:13px 16px}
+.cob b{font-size:16px;color:var(--verde-900)}
+.cob span{font-size:13.5px;color:var(--cinza);display:block}
+.cob .p{font-family:var(--titulo);font-weight:800;font-size:22px;color:var(--madeira-700);white-space:nowrap;text-align:right}
+
+/* ============ PARA QUEM ============ */
+.quem{background:var(--papel)}
+.quem-grid{display:grid;gap:14px;margin-top:22px}
+.quem-card{border-radius:var(--raio);padding:20px 18px;background:#fff;border:1px solid var(--linha);border-top:6px solid var(--verde-500)}
+.quem-card:nth-child(2){border-top-color:var(--madeira-500)}
+.quem-card:nth-child(3){border-top-color:var(--amarelo)}
+.quem-card h3{color:var(--verde-900);font-size:25px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.quem-card h3 .ico{width:28px;height:28px;color:var(--madeira-700)}
+.quem-card ul{list-style:none;display:grid;gap:7px;margin-top:10px}
+.quem-card li{display:flex;gap:8px;font-size:15.5px;line-height:1.4}
+.quem-card li .ico{color:var(--verde-500);margin-top:3px}
+.nao-e{margin-top:18px;font-size:14.5px;color:var(--cinza);text-align:center}
+
+/* ============ DEPOIMENTOS (escondidos até ter print real) ============ */
+.deps{background:var(--creme)}
+
+/* ============ OFERTA ============ */
+.oferta{padding:56px 0 60px}
+.caixa{background:var(--papel);color:var(--tinta);border-radius:22px;padding:24px 18px 22px;max-width:560px;margin:22px auto 0;box-shadow:var(--sombra-forte);border:4px solid var(--amarelo);position:relative}
+.caixa .topo{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:var(--verde-900);color:var(--amarelo);font-family:var(--titulo);font-weight:800;
+  font-size:16px;text-transform:uppercase;letter-spacing:.6px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.caixa .capa-mini{display:flex;gap:8px;justify-content:center;margin:6px 0 16px}
+.caixa .capa-mini img{width:48%;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.2);border:3px solid #fff}
+.caixa h3{text-align:center;color:var(--verde-900);font-size:28px}
+.inclui{list-style:none;display:grid;gap:9px;margin:16px 0 18px}
+.inclui li{display:flex;gap:10px;font-size:15.5px;line-height:1.4}
+.inclui li .ico{color:var(--verde-500);width:21px;height:21px;margin-top:1px}
+.preco-final{text-align:center;margin:6px 0 16px}
+.preco-final .so{font-size:15px;color:var(--cinza)}
+.preco-final .valor{font-family:var(--titulo);font-weight:800;font-size:78px;line-height:.95;color:var(--verde-900)}
+.preco-final .valor small{font-size:36px}
+.preco-final .unico{font-size:14px;color:var(--cinza)}
+.compare{font-size:14px;text-align:center;color:#3E463F;background:var(--creme);border-radius:12px;padding:10px 12px;margin-bottom:16px}
+.pagamentos{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:13px;color:var(--cinza);flex-wrap:wrap}
+.pagamentos span{display:inline-flex;gap:5px;align-items:center}
+
+/* ============ GARANTIA ============ */
+.garantia{background:var(--papel)}
+.gar{display:flex;gap:18px;align-items:center;flex-direction:column;text-align:center;max-width:640px;margin:0 auto}
+.gar .selo-g{width:140px;height:140px;border-radius:50%;flex:none;display:grid;place-items:center;text-align:center;color:var(--verde-900);
+  background:radial-gradient(circle, var(--amarelo) 0 56%, var(--amarelo-escuro) 56% 60%, var(--amarelo) 60% 100%);box-shadow:0 8px 22px rgba(0,0,0,.18);
+  font-family:var(--titulo);font-weight:800;text-transform:uppercase;line-height:.9}
+.gar .selo-g b{font-size:52px;display:block}
+.gar .selo-g span{font-size:15px;letter-spacing:.5px}
+.gar h2{font-size:clamp(30px,7.6vw,42px)}
+
+/* ============ FAQ ============ */
+.faq{background:var(--creme)}
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:14px;margin-top:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:16px 46px 16px 16px;font-weight:700;font-size:16.5px;color:var(--verde-900);position:relative;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:800 26px var(--titulo);color:var(--madeira-500)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 16px 16px;font-size:15.5px;color:#3E463F}
+
+/* ============ FINAL ============ */
+.final{text-align:center;padding:60px 0 70px}
+.final h2{font-size:clamp(34px,9vw,54px)}
+
+footer{background:#0C2215;color:#9FB39F;font-size:13px;text-align:center;padding:26px 16px 96px;line-height:1.6}
+footer b{color:#DCE7DA}
+
+/* barra fixa de compra (aparece depois do hero) */
+.barra-fixa{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(12,34,21,.97);backdrop-filter:blur(6px);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;justify-content:center;
+  transform:translateY(110%);transition:transform .25s}
+.barra-fixa.on{transform:none}
+.barra-fixa .pf{color:#fff;font-size:12.5px;line-height:1.15}
+.barra-fixa .pf b{display:block;font-family:var(--titulo);font-weight:800;font-size:28px;color:var(--amarelo)}
+.barra-fixa .btn{font-size:19px;padding:13px 18px;box-shadow:0 4px 0 var(--amarelo-escuro)}
+
+/* lightbox (ver a página inteira e dar zoom) */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(6,16,10,.94);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .lb-topo{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;font-size:13.5px;gap:10px}
+.lb .lb-fechar{background:var(--amarelo);color:var(--verde-900);border:0;border-radius:999px;font:800 15px var(--texto);padding:8px 14px;cursor:pointer}
+.lb .lb-area{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:flex-start}
+.lb .lb-area img{width:max(100vw, 1100px);max-width:none;height:auto;margin:auto}
+@media (min-width:1200px){.lb .lb-area img{width:min(96vw,1536px)}}
+
+/* ============ DESKTOP ============ */
+@media (min-width:760px){
+  section{padding:84px 0}
+  body{font-size:18px}
+  .dores{grid-template-columns:repeat(3,1fr)}
+  .med-grid{grid-template-columns:repeat(4,1fr)}
+  .grade{grid-template-columns:repeat(4,1fr);gap:14px}
+  .zooms{grid-template-columns:1fr 1fr}
+  .zooms .largo{grid-column:1/-1}
+  .custa-box{grid-template-columns:360px 1fr;align-items:center}
+  .quem-grid{grid-template-columns:repeat(3,1fr)}
+  .cobs{grid-template-columns:repeat(3,1fr)}
+  .cob{flex-direction:column;align-items:flex-start}
+  .cob .p{text-align:left}
+  .gar{flex-direction:row;text-align:left}
+  .bancada{margin:30px 0 0;border-radius:18px}
+  .trilho .pg{flex-basis:44%}
+  .mini-custos figure{flex-basis:23%}
+  .barra-fixa{display:none}
+  footer{padding-bottom:30px}
+}
+@media (min-width:1000px){
+  .hero .wrap.duas{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;max-width:1180px}
+  .hero .wrap.duas .txt{text-align:left}
+  .hero .wrap.duas .txt .sub{margin-left:0}
+  .hero .wrap.duas .preco-hero,.hero .wrap.duas .selos{justify-content:flex-start}
+  .hero .wrap.duas .bancada{margin:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ícones (desenhados aqui, sem biblioteca) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-serrote" viewBox="0 0 24 24"><path d="M3 17L15 5l4 4L7 21H3z"/><path d="M7 13l1 1M10 10l1 1M13 7l1 1"/><path d="M15 5l3-3 4 4-3 3"/></symbol>
+  <symbol id="i-capacete" viewBox="0 0 24 24"><path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/></symbol>
+  <symbol id="i-casal" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 10 0v2M12 21v-2a5 5 0 0 1 10 0v2"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 17h5"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-cartao" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="d-pergolado" viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M8 22h104M8 34h104"/><path d="M22 14v8M42 14v8M62 14v8M82 14v8M102 14v8"/><path d="M24 34v50M96 34v50"/><path d="M24 50l14-16M96 50L82 34"/><path d="M14 84h20M86 84h20"/></g></symbol>
+</svg>
+
+<div class="faixa">PDF no celular ou impresso · <b>acesso na hora</b> · 50 projetos por <b>R$ <span data-preco>17,90</span></b></div>
+
+<main>
+<!-- ============ 1. HERO ============ -->
+<section class="hero verde">
+  <div class="wrap duas">
+    <div class="txt centro">
+      <span class="rotulo">Pra você fazer ou levar ao carpinteiro</span>
+      <h1>50 pergolados de madeira com <em>a medida de cada peça</em>, o que comprar e quanto custa</h1>
+      <p class="sub">Cada projeto vem em 2 páginas: o projeto, com a foto pronta, as medidas e o preço com e sem carpinteiro, e a ficha de execução, com a tabela de corte pra levar no madeireiro.</p>
+      <div class="preco-hero">
+        <span class="valor"><small>R$</small> <span data-preco>17,90</span></span>
+        <span class="obs">pagamento único<br>pelos 50 projetos</span>
+      </div>
+      <a href="#oferta" class="btn ir-oferta pulsa">Quero os 50 projetos <svg class="ico"><use href="#i-seta"/></svg></a>
+      <div class="selos">
+        <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
+        <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+        <span><svg class="ico"><use href="#i-raio"/></svg>Acesso imediato</span>
+      </div>
+    </div>
+    <div class="bancada" aria-label="As 2 páginas do projeto 001">
+      <div class="folhas">
+        <span class="etq e2">Página 2 · Ficha de execução</span>
+        <div class="folha f2"><img src="img/paginas/P01-2.webp" width="1280" height="853" alt="Página 2 do projeto 001: as 4 medidas, vista explodida, tabela de corte e coberturas" fetchpriority="high"></div>
+        <div class="folha f1"><img src="img/paginas/P01-1.webp" width="1280" height="853" alt="Página 1 do projeto 001: foto pronta, planta, vistas e quanto custa" fetchpriority="high"></div>
+        <span class="etq e1">Página 1 · O projeto</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. DOR E DESEJO (topo de funil) ============ -->
+<section class="dor claro">
+  <div class="wrap">
+    <div class="centro">
+      <span class="rotulo">Você já salvou um vídeo de pergolado pra copiar?</span>
+      <h2>O sonho é a sombra no quintal. <em>O que trava são 3 coisas.</em></h2>
+      <p class="sub">Um cantinho pra sentar no fim da tarde, a trepadeira subindo no pilar, a família reunida no churrasco. Todo mundo quer. E quase todo mundo para no mesmo lugar.</p>
+    </div>
+    <div class="dores">
+      <div class="dor-card">
+        <h3><span class="num">1</span>O quintal sem sombra</h3>
+        <p>O cimento esquenta, o sol da tarde não deixa ninguém ficar lá fora e o quintal vira só lugar de varal.</p>
+        <div class="coment"><b>Comentário num vídeo de pergolado</b>"salvando pra copiar. sabendo q nunca vou fazer hahaahahah meu sonhooo"</div>
+      </div>
+      <div class="dor-card">
+        <h3><span class="num">2</span>O vídeo que não dá a medida</h3>
+        <p>Mostra o pergolado pronto, bonito, e não fala a altura, a grossura da madeira, o espaço entre as ripas nem o fundo do buraco.</p>
+        <div class="coment"><b>Comentário num vídeo de pergolado</b>"Faltou dizer profundidade do buraco… bitola da madeira… distância entre elas"</div>
+      </div>
+      <div class="dor-card">
+        <h3><span class="num">3</span>O orçamento que assusta</h3>
+        <p>Um pede 7 mil, outro pede 4.500 só de mão de obra. E você não tem como saber quanto deveria pagar.</p>
+        <div class="coment"><b>Comentário num vídeo de pergolado</b>"4500 reais só de mão de obra? Só pode ser brincadeira."</div>
+      </div>
+    </div>
+    <div class="virada">
+      <p>O que faltava não era coragem. Era <em>a medida no papel</em> e <em>o preço certo</em> antes de começar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. O MECANISMO: AS 4 MEDIDAS ============ -->
+<section class="medidas verde">
+  <div class="wrap">
+    <div class="centro">
+      <span class="rotulo">O que nenhum vídeo te dá</span>
+      <h2>As 4 medidas <em>que ninguém te fala</em></h2>
+      <p class="sub">São as 4 perguntas que mais aparecem nos comentários. Cada um dos 50 projetos traz as 4 dele, escritas logo no topo da ficha.</p>
+    </div>
+    <div class="med-grid">
+      <div class="med"><span class="n">1</span><h3>Altura</h3><p>Do piso até a viga, pra ninguém bater a cabeça e o calor não ficar preso.</p><span class="ex">No 001: 2,40 m livres</span></div>
+      <div class="med"><span class="n">2</span><h3>Grossura da madeira</h3><p>A bitola de cada peça: pilar, viga, ripa e mão francesa.</p><span class="ex">No 001: pilar 10 x 10 cm</span></div>
+      <div class="med"><span class="n">3</span><h3>Espaço entre as ripas</h3><p>É o que decide quanta sombra o pergolado faz.</p><span class="ex">No 001: 42 cm de centro a centro</span></div>
+      <div class="med"><span class="n">4</span><h3>Buraco da base</h3><p>O tamanho e o fundo do buraco onde o pilar fica firme.</p><span class="ex">No 001: 40 x 40 cm e 50 de fundo</span></div>
+    </div>
+    <p class="nota centro">Exemplo tirado da página do projeto 001 (3,00 x 2,50 m). Cada projeto tem as medidas dele.</p>
+    <div class="centro" style="margin-top:22px"><a href="#oferta" class="btn ir-oferta">Quero as medidas <svg class="ico"><use href="#i-seta"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ============ 4. O QUE VEM EM CADA PROJETO: AS 2 PÁGINAS DE VERDADE ============ -->
+<section class="paginas claro" id="por-dentro">
+  <div class="wrap">
+    <div class="centro">
+      <span class="rotulo">Por dentro do e-book</span>
+      <h2>Cada projeto vem em <em>2 páginas</em></h2>
+      <p class="sub">Estas são as páginas de verdade do projeto 001. Toque na página para ver inteira e dar zoom.</p>
+    </div>
+
+    <div class="abas" role="tablist">
+      <button class="aba" role="tab" aria-selected="true" aria-controls="painel-1" id="aba-1">Página 1 · O Projeto<small>pra escolher e mostrar</small></button>
+      <button class="aba" role="tab" aria-selected="false" aria-controls="painel-2" id="aba-2">Página 2 · Ficha de Execução<small>pra quem vai fazer</small></button>
+    </div>
+
+    <div class="painel" id="painel-1" role="tabpanel" aria-labelledby="aba-1">
+      <button class="pagina-inteira" data-zoom="img/paginas/P01-1.webp" data-legenda="Projeto 001 · Página 1, O Projeto">
+        <img src="img/paginas/P01-1.webp" width="1280" height="853" alt="Página 1 do projeto 001" loading="lazy">
+        <span class="lupa"><svg class="ico"><use href="#i-lupa"/></svg>Ver inteira</span>
+      </button>
+      <div class="lista-pag">
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>A foto do pergolado pronto</b>, com legendas apontando as partes: ripado, pilares, o pé na sapata.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>Planta, vistas e corte</b> com as medidas escritas: frente, lado e altura.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>O que comprar</b>: quantos pilares, vigas, ripas, sapatas, sacos de concreto e litros de stain.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>Quanto custa</b>: só o material, a mão de obra do carpinteiro e o total com ele.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>O selo</b> "Sombra e planta" ou "Coberto, não molha", pra você saber na hora se protege da chuva.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>Leve ao carpinteiro</b>: as medidas e o corte de cada peça já estão definidos. Ninguém inventa e ninguém cobra a mais.</div></div>
+      </div>
+      <div class="zooms">
+        <figure class="zoom"><button data-zoom="img/recortes/quanto-custa-P01.webp" data-legenda="Quanto custa · projeto 001"><img src="img/recortes/quanto-custa-P01.webp" width="322" height="312" alt="Quadro quanto custa do projeto 001" loading="lazy"></button><figcaption><b>Quanto custa</b>, com e sem carpinteiro</figcaption></figure>
+        <figure class="zoom"><button data-zoom="img/recortes/leve-carpinteiro-P01.webp" data-legenda="Leve ao carpinteiro · projeto 001"><img src="img/recortes/leve-carpinteiro-P01.webp" width="370" height="230" alt="Quadro leve ao carpinteiro" loading="lazy"></button><figcaption><b>Leve ao carpinteiro</b>: mostre as 2 páginas</figcaption></figure>
+        <figure class="zoom largo"><button data-zoom="img/recortes/planta-vistas-P01.webp" data-legenda="Vistas e corte cotados · projeto 001"><img src="img/recortes/planta-vistas-P01.webp" width="1170" height="250" alt="Vistas frontal, lateral e corte com as medidas" loading="lazy"></button><figcaption><b>Vistas e corte</b> com as medidas de cada lado</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="painel" id="painel-2" role="tabpanel" aria-labelledby="aba-2" hidden>
+      <button class="pagina-inteira" data-zoom="img/paginas/P01-2.webp" data-legenda="Projeto 001 · Página 2, Ficha de Execução">
+        <img src="img/paginas/P01-2.webp" width="1280" height="853" alt="Página 2 do projeto 001" loading="lazy">
+        <span class="lupa"><svg class="ico"><use href="#i-lupa"/></svg>Ver inteira</span>
+      </button>
+      <div class="lista-pag">
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>As 4 medidas que ninguém te fala</b>: altura, grossura da madeira, espaço entre as ripas e buraco da base.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>Vista explodida</b>: cada peça desenhada separada, com número, ligada à tabela de corte.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>Tabela de corte pro madeireiro</b>: peça, grossura, comprimento, quantidade e onde vai.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>Ferragens e material</b>: sapatas, parafusos, concreto e stain, com quantidade.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>Como prender</b> viga no pilar, mão francesa e ripa, e <b>a base e o pé do pilar</b>, que é onde a madeira mais apodrece.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>Qual madeira usar</b>: eucalipto tratado, pinus autoclavado ou madeira de lei, com o preço de cada uma.</div></div>
+        <div class="item-pag"><svg class="ico"><use href="#i-ok"/></svg><div><b>E se chover?</b> 3 jeitos de cobrir, com preço. Mais <b>variações</b> (na parede, em cima de laje) e <b>manutenção</b>.</div></div>
+      </div>
+      <div class="zooms">
+        <figure class="zoom largo"><button data-zoom="img/recortes/explodida-P01.webp" data-legenda="Vista explodida · projeto 001"><img src="img/recortes/explodida-P01.webp" width="815" height="382" alt="Vista explodida do pergolado com as peças numeradas" loading="lazy"></button><figcaption><b>Vista explodida</b>: cada número é uma linha da tabela de corte</figcaption></figure>
+        <figure class="zoom"><button data-zoom="img/recortes/tabela-corte-P01.webp" data-legenda="Tabela de corte · projeto 001"><img src="img/recortes/tabela-corte-P01.webp" width="447" height="228" alt="Tabela de corte para o madeireiro" loading="lazy"></button><figcaption><b>Tabela de corte</b>: é só mostrar no balcão do madeireiro</figcaption></figure>
+        <figure class="zoom"><button data-zoom="img/recortes/base-pilar-P01.webp" data-legenda="Base e pé do pilar · projeto 001"><img src="img/recortes/base-pilar-P01.webp" width="404" height="262" alt="Desenho da base e do pé do pilar" loading="lazy"></button><figcaption><b>Base do pilar</b>: a madeira fica 5 cm acima do concreto</figcaption></figure>
+        <figure class="zoom"><button data-zoom="img/recortes/como-prender-P01.webp" data-legenda="Como prender · projeto 001"><img src="img/recortes/como-prender-P01.webp" width="412" height="262" alt="Como prender viga, mão francesa e ripa" loading="lazy"></button><figcaption><b>Como prender</b> cada encaixe</figcaption></figure>
+        <figure class="zoom"><button data-zoom="img/recortes/madeira-P01.webp" data-legenda="Qual madeira usar · projeto 001"><img src="img/recortes/madeira-P01.webp" width="442" height="260" alt="Comparação de eucalipto, pinus e madeira de lei com preço" loading="lazy"></button><figcaption><b>Qual madeira</b>, com o preço de cada uma</figcaption></figure>
+      </div>
+    </div>
+
+    <p class="centro" style="margin-top:22px;font-weight:700;color:var(--verde-900)">Não tem passo a passo de montagem: tem a medida e o corte de cada peça, que é o que o carpinteiro precisa e o que quem já mexe com madeira precisa pra fazer.</p>
+
+    <div class="mais-pag">
+      <h3 class="centro">Mais páginas de verdade</h3>
+      <p class="dica-arraste">arraste para o lado · toque para ampliar</p>
+      <div class="trilho" id="trilho-paginas">
+        <!-- preenchido pelo script a partir da lista PAGINAS_EXTRA (img/paginas) -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. A VARIEDADE DOS 50 ============ -->
+<section class="galeria claro" id="galeria">
+  <div class="wrap">
+    <div class="centro">
+      <span class="rotulo">Os 50 projetos</span>
+      <h2>Do cantinho de 2 metros <em>à garagem pra 2 carros</em></h2>
+      <p class="sub">Encostado na parede, coberto, de piscina, de praia, japonês, de pallet, pra festa, pra rede. Escolha pelo tamanho do seu quintal e pelo seu bolso.</p>
+    </div>
+    <div class="filtros" id="filtros" role="toolbar" aria-label="Filtrar projetos"></div>
+    <div class="grade" id="grade"></div>
+    <button class="btn-sec ver-todos" id="ver-todos" type="button">Ver os 50 projetos</button>
+    <p class="nota centro" style="margin-top:14px">Em cada cartão: a medida, o selo e o material a partir de quanto, se você mesmo fizer. As fotos são das páginas do e-book.</p>
+  </div>
+</section>
+
+<!-- ============ 6. QUANTO CUSTA ============ -->
+<section class="custa verde" id="quanto-custa">
+  <div class="wrap">
+    <div class="centro">
+      <span class="rotulo">Quanto custa de verdade</span>
+      <h2>Você sabe o preço <em>antes de chamar alguém</em></h2>
+      <p class="sub">Cada projeto separa o material, a mão de obra do carpinteiro e o total. Assim você faz a conta em casa e não paga o que pedirem.</p>
+    </div>
+    <div class="custa-box">
+      <div class="custa-img"><button data-zoom="img/recortes/quanto-custa-P01.webp" data-legenda="Quanto custa · projeto 001 (3,00 x 2,50 m)"><img src="img/recortes/quanto-custa-P01.webp" width="322" height="312" alt="Quanto custa do projeto 001: material de R$ 1.900 a R$ 3.400, mão de obra de R$ 800 a R$ 1.400, total de R$ 2.700 a R$ 4.800" loading="lazy"></button></div>
+      <div class="barras">
+        <h3>Projeto 001 · 3,00 x 2,50 m</h3>
+        <div class="barra b1"><div class="rot"><span>O orçamento que muita gente ouve</span><b>R$ 7.000</b></div><div class="trilha"><div class="enche"></div></div></div>
+        <div class="barra b2"><div class="rot"><span>Com carpinteiro, pela página</span><b>até R$ 4.800</b></div><div class="trilha"><div class="enche"></div></div></div>
+        <div class="barra b3"><div class="rot"><span>Se você fizer, só o material</span><b>a partir de R$ 1.900</b></div><div class="trilha"><div class="enche"></div></div></div>
+        <p class="nota">Os R$ 7 mil são de um orçamento contado num comentário ("fiz um orçamento ficou 7k"). Os outros números estão na página do projeto 001 e variam com a região e a madeira.</p>
+      </div>
+    </div>
+
+    <div class="cada">
+      <h3 class="centro">Cada projeto tem a conta dele</h3>
+      <div class="mini-custos">
+        <figure><img src="img/recortes/quanto-custa-P19.webp" width="322" height="300" alt="Quanto custa do projeto 019" loading="lazy"><figcaption>019 · Marquise de porta<br>2,00 x 1,00 m</figcaption></figure>
+        <figure><img src="img/recortes/quanto-custa-P06.webp" width="322" height="300" alt="Quanto custa do projeto 006" loading="lazy"><figcaption>006 · Encostado na parede<br>4,00 x 2,50 m</figcaption></figure>
+        <figure><img src="img/recortes/quanto-custa-P03.webp" width="322" height="300" alt="Quanto custa do projeto 003" loading="lazy"><figcaption>003 · Cantinho de leitura<br>2,20 x 2,20 m</figcaption></figure>
+        <figure><img src="img/recortes/quanto-custa-P16.webp" width="322" height="300" alt="Quanto custa do projeto 016" loading="lazy"><figcaption>016 · Garagem pra 2 carros<br>5,00 x 5,50 m</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="destaque-barato">
+      <span class="big">R$ 700</span>
+      <p>É o material do mais em conta do e-book: o pergolado de pallets reaproveitados (3,00 x 2,40 m). Tem também o de canto, o de varanda de apartamento e o de janela, todos abaixo de R$ 1.200.</p>
+    </div>
+    <div class="centro" style="margin-top:26px"><a href="#oferta" class="btn ir-oferta">Quero saber quanto custa o meu <svg class="ico"><use href="#i-seta"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ============ 7. E SE CHOVER? ============ -->
+<section class="chuva claro" id="chuva">
+  <div class="wrap estreito">
+    <div class="centro">
+      <span class="rotulo">A pergunta nº 1 dos comentários</span>
+      <h2>"E se chover?"</h2>
+    </div>
+    <div class="balao">
+      <span class="av" aria-hidden="true"></span>
+      <div class="tx"><b>comentário nº 1 num vídeo de pergolado</b>Ficou lindo... mas.. e se chover?<small>402 curtidas</small></div>
+    </div>
+    <p class="resposta">Pergolado vazado é <strong>sombra e planta</strong>, e molha mesmo. Se você quer que não molhe, o e-book resolve de 2 jeitos:</p>
+    <div class="dois-selos">
+      <div class="selo-card s2"><span class="t">Coberto, não molha</span><span class="q">13</span><p>projetos já vêm cobertos: telha, policarbonato, vidro, telha de barro ou piaçava.</p></div>
+      <div class="selo-card s1"><span class="t">Sombra e planta</span><span class="q">37</span><p>projetos vazados, e cada um mostra na página 2 como cobrir, com preço.</p></div>
+    </div>
+    <figure class="zoom" style="margin-top:20px"><button data-zoom="img/recortes/chover-P01.webp" data-legenda="E se chover? · projeto 001"><img src="img/recortes/chover-P01.webp" width="808" height="236" alt="Quadro e se chover: telha sanduíche, policarbonato e vidro laminado com preço" loading="lazy"></button><figcaption><b>O quadro "E se chover?"</b> da página 2 do projeto 001 (cerca de 10 m²)</figcaption></figure>
+    <div class="cobs">
+      <div class="cob"><div><b>Telha sanduíche</b><span>não esquenta e não faz barulho</span></div><div class="p">R$ 1.300 a 2.000</div></div>
+      <div class="cob"><div><b>Policarbonato</b><span>passa luz e é o mais barato</span></div><div class="p">R$ 700 a 1.100</div></div>
+      <div class="cob"><div><b>Vidro laminado</b><span>o mais bonito, instalado</span></div><div class="p">R$ 4.000 a 5.000</div></div>
+    </div>
+    <p class="nota centro">Valores do projeto 001. E se for só sombra, a página diz qual planta pôr nos pilares: primavera, tumbérgia ou sapatinho-de-judia.</p>
+  </div>
+</section>
+
+<!-- ============ 8. PARA QUEM É ============ -->
+<section class="quem claro">
+  <div class="wrap">
+    <div class="centro">
+      <span class="rotulo">Pra quem é</span>
+      <h2>Serve pra quem faz <em>e pra quem contrata</em></h2>
+    </div>
+    <div class="quem-grid">
+      <div class="quem-card">
+        <h3><svg class="ico"><use href="#i-serrote"/></svg>Quem vai fazer</h3>
+        <p>Você não precisa de vídeo, precisa da medida no papel.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-ok"/></svg>Leva a tabela de corte e o madeireiro já corta tudo ali</li>
+          <li><svg class="ico"><use href="#i-ok"/></svg>Sabe a grossura, o comprimento e onde vai cada peça</li>
+          <li><svg class="ico"><use href="#i-ok"/></svg>No projeto 001: 2 pessoas, 2 fins de semana</li>
+        </ul>
+      </div>
+      <div class="quem-card">
+        <h3><svg class="ico"><use href="#i-capacete"/></svg>Quem vai contratar</h3>
+        <p>Você chega no carpinteiro sabendo quanto ele deveria cobrar.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-ok"/></svg>Material, mão de obra e total separados</li>
+          <li><svg class="ico"><use href="#i-ok"/></svg>Mostra as 2 páginas: a medida e o corte já estão ali</li>
+          <li><svg class="ico"><use href="#i-ok"/></svg>Serve até pro carpinteiro que você nunca viu trabalhar</li>
+        </ul>
+      </div>
+      <div class="quem-card">
+        <h3><svg class="ico"><use href="#i-casal"/></svg>O casal</h3>
+        <p>Um escolhe pela foto, o outro faz pela ficha.</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-ok"/></svg>50 fotos prontas pra escolher junto</li>
+          <li><svg class="ico"><use href="#i-ok"/></svg>O selo diz na hora se é de sombra ou se não molha</li>
+          <li><svg class="ico"><use href="#i-ok"/></svg>A conta fecha antes de comprar a primeira madeira</li>
+        </ul>
+      </div>
+    </div>
+    <p class="nao-e">Os 50 são de <b>madeira</b>. Se você quer pergolado de ferro ou metalon, este e-book não é pra você.</p>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS: escondidos até ter print real (?previa=1 mostra o lugar). Nada inventado. ============ -->
+<section class="deps claro" id="depoimentos" hidden>
+  <div class="wrap centro">
+    <span class="rotulo">Quem já comprou</span>
+    <h2>O que estão dizendo</h2>
+    <div id="deps-trilho" class="trilho"></div>
+  </div>
+</section>
+
+<!-- ============ 9. OFERTA (bump e upsell ficam no checkout: a OFERTA.md não manda mostrar na página) ============ -->
+<section class="oferta madeira" id="oferta">
+  <div class="wrap">
+    <div class="caixa">
+      <span class="topo">Acesso imediato</span>
+      <div class="capa-mini">
+        <img src="img/paginas/P01-1.webp" width="1280" height="853" alt="Página 1 do projeto 001" loading="lazy">
+        <img src="img/paginas/P01-2.webp" width="1280" height="853" alt="Página 2 do projeto 001" loading="lazy">
+      </div>
+      <h3>50 Projetos de Pergolados de Madeira</h3>
+      <ul class="inclui">
+        <li><svg class="ico"><use href="#i-ok"/></svg><span><b>50 projetos</b>, de 2 metros a 6 x 6, encostados, cobertos, de garagem, gourmet, piscina, praia, japonês e de pallet</span></li>
+        <li><svg class="ico"><use href="#i-ok"/></svg><span><b>Página 1, O Projeto:</b> foto pronta, planta, vistas e corte com medidas, o que comprar e quanto custa</span></li>
+        <li><svg class="ico"><use href="#i-ok"/></svg><span><b>Página 2, Ficha de Execução:</b> as 4 medidas, tabela de corte, como prender, base do pilar e qual madeira</span></li>
+        <li><svg class="ico"><use href="#i-ok"/></svg><span><b>E se chover?</b> 3 coberturas com preço em cada projeto vazado</span></li>
+        <li><svg class="ico"><use href="#i-ok"/></svg><span><b>PDF</b> pra abrir no celular, mostrar pro carpinteiro ou imprimir</span></li>
+      </ul>
+      <div class="compare">No projeto 001, só a mão de obra vai de R$ 800 a R$ 1.400. O e-book inteiro custa menos de 3% disso.</div>
+      <div class="preco-final">
+        <div class="so">tudo isso por apenas</div>
+        <div class="valor"><small>R$</small> <span data-preco>17,90</span></div>
+        <div class="unico">pagamento único · sem mensalidade</div>
+      </div>
+      <a href="#checkout" class="btn full ir-checkout pulsa">Quero os 50 projetos <svg class="ico"><use href="#i-seta"/></svg></a>
+      <div class="pagamentos">
+        <span><svg class="ico"><use href="#i-pix"/></svg>Pix</span>
+        <span><svg class="ico"><use href="#i-cartao"/></svg>Cartão</span>
+        <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. GARANTIA ============ -->
+<section class="garantia claro">
+  <div class="wrap">
+    <div class="gar">
+      <div class="selo-g"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h2>Abriu e não gostou? <em>Devolvemos tudo.</em></h2>
+        <p>Você tem 7 dias pra olhar os 50 projetos com calma. Se não servir pro seu quintal, é só pedir o reembolso dentro do prazo e o valor volta inteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. FAQ ============ -->
+<section class="faq claro">
+  <div class="wrap estreito">
+    <div class="centro"><span class="rotulo">Dúvidas</span><h2>Perguntas de quem vai fazer</h2></div>
+    <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento, o acesso chega no seu e-mail. É um PDF: abre no celular, no computador ou dá pra imprimir.</p></details>
+    <details><summary>Tem passo a passo de montagem?</summary><p>Não. Cada projeto traz a medida e o corte de cada peça, como prender cada encaixe, a base do pilar e qual madeira usar. É o que o carpinteiro precisa, e o que quem já mexe com madeira precisa pra fazer.</p></details>
+    <details><summary>Qual a altura ideal?</summary><p>Cada projeto diz a dele. No 001, são 2,40 m livres do piso até a viga e 2,70 m de altura total.</p></details>
+    <details><summary>Qual a distância entre as ripas?</summary><p>Também está nas 4 medidas de cada projeto. No 001, as ripas ficam a 42 cm de centro a centro.</p></details>
+    <details><summary>Qual madeira é mais em conta? Eucalipto aguenta?</summary><p>A página 2 compara 3 madeiras com preço: eucalipto tratado (o mais barato; peça "tratado em autoclave"), pinus autoclavado e madeira de lei, como cambará e garapeira.</p></details>
+    <details><summary>A madeira não apodrece?</summary><p>O que mais apodrece é o pé no chão molhado. A ficha mostra a base certa: sapata metálica em U chumbada no concreto, com a madeira 5 cm acima do chão, e a manutenção com stain.</p></details>
+    <details><summary>Precisa concretar o pé?</summary><p>Sim. No 001 o buraco da base é de 40 x 40 cm e 50 de fundo, cheio de concreto, com a sapata chumbada. Cada projeto traz a sua base.</p></details>
+    <details><summary>Dá pra prender na parede ou fazer em cima da laje?</summary><p>Dá. Tem projetos encostados na parede, um de laje que não fura a impermeabilização e um de varanda de apartamento. E toda ficha tem as variações "encostado na parede" e "em cima de laje".</p></details>
+    <details><summary>Dá pra usar como garagem?</summary><p>Dá. Tem vaga pra 1 carro, garagem pra 2 carros e vaga ripada encostada.</p></details>
+    <details><summary>Os preços valem pra minha cidade?</summary><p>São estimativas e variam com a região e a madeira. Servem pra você ter uma base antes de pedir orçamento e saber se o valor faz sentido.</p></details>
+    <details><summary>Conta como área construída?</summary><p>Pergolado vazado em geral não conta; coberto pode contar. Confira na prefeitura da sua cidade antes de começar.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu o reembolso dentro do prazo, o valor volta inteiro.</p></details>
+  </div>
+</section>
+
+<!-- ============ 12. FINAL ============ -->
+<section class="final verde">
+  <div class="wrap estreito">
+    <h2>A sombra no seu quintal, <em>com a medida certa e o preço certo</em></h2>
+    <p class="sub" style="margin:0 auto 22px">50 pergolados de madeira, cada um com a medida de cada peça, o que comprar e quanto custa. Por R$ <span data-preco>17,90</span>.</p>
+    <a href="#oferta" class="btn ir-oferta pulsa">Quero os 50 projetos <svg class="ico"><use href="#i-seta"/></svg></a>
+    <div class="selos">
+      <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
+      <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+      <span><svg class="ico"><use href="#i-raio"/></svg>Acesso imediato</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><b>50 Projetos de Pergolados de Madeira</b></div>
+  <div>Produto digital (PDF), entregue por e-mail.</div>
+  <div>Os valores são estimativas e variam conforme a região e a madeira. Confira as regras da sua prefeitura antes de construir.</div>
+  <div>Uso pessoal. A revenda ou o compartilhamento dos arquivos não é autorizado.</div>
+  <div>© 2026. Todos os direitos reservados.</div>
+</footer>
+
+<div class="barra-fixa" id="barra-fixa">
+  <div class="pf">50 projetos por<b>R$ <span data-preco>17,90</span></b></div>
+  <a href="#oferta" class="btn ir-oferta">Quero os 50 <svg class="ico"><use href="#i-seta"/></svg></a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Página ampliada">
+  <div class="lb-topo"><span id="lb-leg"></span><button class="lb-fechar" id="lb-fechar" type="button">Fechar ✕</button></div>
+  <div class="lb-area" id="lb-area"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+  // ============ OS 50 PROJETOS ============
+  // n, nome, medida, selo (s = sombra e planta, c = coberto, não molha), material a partir de (R$, se você fizer), grupos.
+  // 01–30: textos de entregaveis/pergolados-v4/projetos/PNN-p1-texto.txt · 31–50: entregaveis/pergolados-v4/NOVOS-31-50.md
+  // FOTO: os projetos com página pronta em Downloads\Pergolados\Entregável v4 (rodar _geracao/imagens.cjs e subir o número).
+  var FOTOS_ATE = 20;
+  var P = [
+    [1,'Retangular simples','3,00 x 2,50 m','s',1900,''],
+    [2,'Quadrado com ripado cruzado','3,00 x 3,00 m','s',2500,''],
+    [3,'Cantinho de leitura','2,20 x 2,20 m','s',1500,'peq lazer'],
+    [4,'Grande para festas','4,00 x 3,00 m','s',2600,'gourmet'],
+    [5,'Longo com 6 pilares','6,00 x 3,00 m','s',3600,'gourmet'],
+    [6,'Encostado na parede','4,00 x 2,50 m','s',1400,'peq enc'],
+    [7,'Encostado com policarbonato','3,00 x 2,00 m','c',1800,'enc'],
+    [8,'Varanda dos fundos coberta','6,00 x 3,00 m','c',4800,'enc'],
+    [9,'Premium com vidro laminado','4,00 x 3,00 m','c',8300,'enc gourmet'],
+    [10,'Com telha termoacústica','5,00 x 3,00 m','c',4900,'enc gourmet'],
+    [11,'Rústico de eucalipto','3,00 x 3,00 m','s',2000,'estilo'],
+    [12,'Gazebo octogonal','Ø 3,60 m','s',3500,'estilo'],
+    [13,'Varanda rústica encostada','5,00 x 2,50 m','s',1600,'peq enc estilo'],
+    [14,'Rústico com trepadeira','3,00 x 2,50 m','s',1800,'estilo'],
+    [15,'Vaga para 1 carro','5,00 x 2,80 m','c',5400,'gar'],
+    [16,'Garagem para 2 carros','5,00 x 5,50 m','c',9200,'gar'],
+    [17,'Vaga ripada encostada','5,00 x 3,00 m','s',2300,'gar enc'],
+    [18,'Pórtico de entrada','1,60 x 0,80 m','s',1600,'peq'],
+    [19,'Marquise de porta em balanço','2,00 x 1,00 m','c',900,'peq enc'],
+    [20,'Com teto de bambu','3,50 x 3,00 m','s',2700,'estilo lazer'],
+    [21,'Com banco-balanço','2,40 x 1,50 m','s',2300,'lazer'],
+    [22,'Com floreiras e trepadeira','3,00 x 2,50 m','s',2700,'estilo'],
+    [23,'Com painéis de privacidade','3,00 x 3,00 m','s',3100,'lazer'],
+    [24,'Moderno com balanço de 1 m','4,00 x 3,00 m','s',2800,'estilo'],
+    [25,'Área gourmet quadrada coberta','4,00 x 4,00 m','c',5400,'gourmet'],
+    [26,'Beira de piscina','5,00 x 3,00 m','s',3300,'lazer'],
+    [27,'Em L para canto do quintal','5,00 x 5,00 m','s',3900,'gourmet'],
+    [28,'Ripado denso moderno','3,50 x 3,00 m','s',3000,'estilo'],
+    [29,'Com toldo retrátil de lona','4,00 x 3,00 m','s',3400,'lazer'],
+    [30,'Misto: metade coberto','6,00 x 3,00 m','c',5000,'gourmet'],
+    [31,'Em arco para jardim de rosas','3,00 x 2,50 m','s',2400,'estilo'],
+    [32,'De pallets reaproveitados','3,00 x 2,40 m','s',700,'peq'],
+    [33,'De laje, sem furar a laje','4,00 x 3,00 m','s',2900,''],
+    [34,'Varanda de apartamento','2,50 x 1,20 m','s',900,'peq enc'],
+    [35,'Colonial com telha cerâmica','4,00 x 3,00 m','c',5800,'estilo'],
+    [36,'Com churrasqueira e bancada','4,00 x 3,00 m','c',5600,'gourmet'],
+    [37,'Para ofurô, com privacidade','3,00 x 3,00 m','s',3200,'lazer'],
+    [38,'De praia com piaçava','3,50 x 3,50 m','c',3400,'estilo lazer'],
+    [39,'Moderno com aletas móveis','4,00 x 3,00 m','s',4800,'estilo'],
+    [40,'Para festa com cortinas de voal','4,00 x 4,00 m','s',3000,'gourmet'],
+    [41,'Túnel para caminho de jardim','6,00 x 1,50 m','s',2600,'estilo'],
+    [42,'Sobre deck em terreno inclinado','4,00 x 3,00 m','s',5200,''],
+    [43,'Japonês, estilo zen','3,00 x 2,40 m','s',2600,'estilo'],
+    [44,'Com daybed (cama de descanso)','2,20 x 2,00 m','s',2500,'lazer'],
+    [45,'De fachada sobre a janela','3,00 x 0,80 m','s',800,'peq enc'],
+    [46,'Com sombrite para horta','4,00 x 3,00 m','s',1600,'peq'],
+    [47,'Para rede de descanso','3,00 x 2,00 m','s',1700,'lazer'],
+    [48,'De chácara, 9 pilares','6,00 x 6,00 m','c',11000,'gourmet'],
+    [49,'De canto triangular','2,50 x 2,50 m','s',1100,'peq'],
+    [50,'De dois níveis (estar + jantar)','6,00 x 3,00 m','s',4400,'gourmet']
+  ];
+  var GRUPOS = [
+    ['todos','Todos'], ['peq','Pequenos e mais em conta'], ['enc','Encostados na parede'], ['c','Cobertos, não molham'],
+    ['gar','Garagem'], ['gourmet','Gourmet e festa'], ['lazer','Piscina e descanso'], ['estilo','Estilos diferentes']
+  ];
+  var MOSTRA_INICIAL = 12;
+
+  (function galeria() {
+    var grade = document.getElementById('grade'), filtros = document.getElementById('filtros'), verTodos = document.getElementById('ver-todos');
+    if (!grade) return;
+    var fmt = function (v) { return v.toLocaleString('pt-BR'); };
+    var nn = function (n) { return String(n).padStart(3, '0'); };
+    var cards = P.map(function (p) {
+      var el = document.createElement('article'); el.className = 'proj';
+      el.dataset.grupos = (p[5] + ' ' + (p[3] === 'c' ? 'c' : '')).trim();
+      var foto = p[0] <= FOTOS_ATE
+        ? '<img src="img/fotos/P' + String(p[0]).padStart(2, '0') + '.webp" width="560" height="360" alt="Pergolado ' + p[1] + '" loading="lazy">'
+        : '<div class="sem-foto"><svg aria-hidden="true"><use href="#d-pergolado"/></svg></div>';
+      el.innerHTML = '<div class="foto">' + foto + '<span class="nn">' + nn(p[0]) + '</span></div>' +
+        '<div class="info"><span class="nome">' + p[1] + '</span><span class="tam">' + p[2] + '</span>' +
+        '<span class="selo ' + (p[3] === 'c' ? 'coberto">Coberto, não molha' : 'sombra">Sombra e planta') + '</span>' +
+        '<span class="custo">material a partir de <b>R$ ' + fmt(p[4]) + '</b></span></div>';
+      grade.appendChild(el); return el;
+    });
+    var atual = 'todos', aberto = false;
+    function aplicar() {
+      var vis = 0;
+      cards.forEach(function (c) {
+        var ok = atual === 'todos' || c.dataset.grupos.split(' ').indexOf(atual) !== -1;
+        var mostra = ok && (atual !== 'todos' || aberto || vis < MOSTRA_INICIAL);
+        if (ok) vis++;
+        c.hidden = !mostra;
+      });
+      verTodos.hidden = atual !== 'todos' || aberto;
+    }
+    GRUPOS.forEach(function (g) {
+      var qtd = g[0] === 'todos' ? P.length : cards.filter(function (c) { return c.dataset.grupos.split(' ').indexOf(g[0]) !== -1; }).length;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'filtro';
+      b.setAttribute('aria-pressed', g[0] === 'todos' ? 'true' : 'false');
+      b.innerHTML = g[1] + ' <span class="q">' + qtd + '</span>';
+      b.addEventListener('click', function () {
+        atual = g[0];
+        filtros.querySelectorAll('.filtro').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        aplicar();
+      });
+      filtros.appendChild(b);
+    });
+    verTodos.addEventListener('click', function () { aberto = true; aplicar(); });
+    aplicar();
+  })();
+
+  // ============ MAIS PÁGINAS DE VERDADE (carrossel) ============
+  var PAGINAS_EXTRA = [
+    ['P07-1', '007 · Encostado com policarbonato · pág. 1'], ['P07-2', '007 · pág. 2, ficha de execução'],
+    ['P16-1', '016 · Garagem para 2 carros · pág. 1'], ['P16-2', '016 · pág. 2, ficha de execução'],
+    ['P12-1', '012 · Gazebo octogonal · pág. 1'], ['P12-2', '012 · pág. 2, ficha de execução'],
+    ['P19-1', '019 · Marquise de porta · pág. 1'], ['P19-2', '019 · pág. 2, ficha de execução'],
+    ['P03-1', '003 · Cantinho de leitura · pág. 1'], ['P03-2', '003 · pág. 2, ficha de execução']
+  ];
+  (function () {
+    var t = document.getElementById('trilho-paginas'); if (!t) return;
+    PAGINAS_EXTRA.forEach(function (p) {
+      var d = document.createElement('div'); d.className = 'pg';
+      d.innerHTML = '<button type="button" data-zoom="img/paginas/' + p[0] + '.webp" data-legenda="' + p[1] + '"><img src="img/paginas/' + p[0] +
+        '.webp" width="1280" height="853" alt="Página ' + p[1] + '" loading="lazy"></button><span>' + p[1] + '</span>';
+      t.appendChild(d);
+    });
+  })();
+
+  // ============ ABAS DAS 2 PÁGINAS ============
+  (function () {
+    var abas = [].slice.call(document.querySelectorAll('.aba'));
+    abas.forEach(function (a) {
+      a.addEventListener('click', function () {
+        abas.forEach(function (x) {
+          var sel = x === a; x.setAttribute('aria-selected', sel ? 'true' : 'false');
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !sel;
+        });
+      });
+    });
+  })();
+
+  // ============ LIGHTBOX (ver inteira e dar zoom arrastando) ============
+  (function () {
+    var lb = document.getElementById('lb'), img = document.getElementById('lb-img'), leg = document.getElementById('lb-leg');
+    function fechar() { lb.classList.remove('on'); document.body.style.overflow = ''; img.removeAttribute('src'); }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-zoom]'); if (!b) return;
+      e.preventDefault();
+      img.src = b.getAttribute('data-zoom'); img.alt = b.getAttribute('data-legenda') || '';
+      leg.textContent = (b.getAttribute('data-legenda') || '') + ' · arraste para ver tudo';
+      lb.classList.add('on'); document.body.style.overflow = 'hidden';
+      document.getElementById('lb-area').scrollTo(0, 0);
+    });
+    document.getElementById('lb-fechar').addEventListener('click', fechar);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+  })();
+
+  // ============ BARRA FIXA (aparece depois do hero, some na oferta) ============
+  (function () {
+    var barra = document.getElementById('barra-fixa'), hero = document.querySelector('.hero'), oferta = document.getElementById('oferta');
+    if (!barra || !('IntersectionObserver' in window)) return;
+    var passouHero = false, naOferta = false;
+    function atualiza() { barra.classList.toggle('on', passouHero && !naOferta); }
+    new IntersectionObserver(function (e) { passouHero = !e[0].isIntersecting; atualiza(); }).observe(hero);
+    new IntersectionObserver(function (e) { naOferta = e[0].isIntersecting; atualiza(); }, { threshold: .15 }).observe(oferta);
+  })();
+
+  // ============ DEPOIMENTOS: só aparecem com print real (ou ?previa=1 para ver o lugar) ============
+  (function () {
+    var secao = document.getElementById('depoimentos'), trilho = document.getElementById('deps-trilho');
+    if (!secao || !trilho) return;
+    if (/[?&]previa=1/.test(location.search) && !trilho.children.length) {
+      for (var k = 1; k <= 3; k++) { var f = document.createElement('div'); f.className = 'pg'; f.innerHTML = '<div style="aspect-ratio:9/16;background:#fff;border:2px dashed #B5773D;border-radius:12px;display:grid;place-items:center;color:#5B655D">[print real ' + k + ']</div>'; trilho.appendChild(f); }
+    }
+    if (trilho.children.length) secao.hidden = false;
+  })();
+</script>
+</body>
+</html>
