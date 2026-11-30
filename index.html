@@ -362,15 +362,10 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .final .preco .valor small{font-size:28px}
 .final .preco .unico{font-size:14px;color:#AEB3BC}
 
-footer{background:#151922;color:#8D939C;font-size:12.5px;text-align:center;padding:26px 16px 96px;line-height:1.7}
+footer{background:#151922;color:#8D939C;font-size:12.5px;text-align:center;padding:26px 16px 30px;line-height:1.7}
 footer b{color:#D9DCE1}
 footer a{color:#B9BEC6}
 
-/* barra fixa (celular) */
-.barra-fixa{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);box-shadow:0 -6px 20px rgba(0,0,0,.08);
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
-.barra-fixa.on{transform:none}
-.barra-fixa .btn{font-size:16.5px;padding:14px 18px;max-width:520px}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(10,12,16,.94);display:none;flex-direction:column}
@@ -390,7 +385,6 @@ footer a{color:#B9BEC6}
   .bonus-lista{grid-template-columns:1fr 1fr}
   .planos-grid{grid-template-columns:1fr 1fr;max-width:900px;margin-left:auto;margin-right:auto}
   .gar{flex-direction:row;text-align:left;padding:34px}
-  .barra-fixa{display:none}
   footer{padding-bottom:30px}
 }
 @media (min-width:1000px){
@@ -738,10 +732,6 @@ footer a{color:#B9BEC6}
   <div><a href="privacidade.html">Política de privacidade</a> · © 2026. Todos os direitos reservados.</div>
 </footer>
 
-<div class="barra-fixa" id="barra-fixa">
-  <a href="#planos" class="btn ir-ancora">Quero os 50 projetos <svg class="ico"><use href="#i-seta"/></svg></a>
-</div>
-
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Página ampliada">
   <div class="lb-topo"><span id="lb-leg"></span><button class="lb-fechar" id="lb-fechar" type="button">Fechar ✕</button></div>
   <div class="lb-area" id="lb-area"><img id="lb-img" alt=""></div>
@@ -821,16 +811,6 @@ footer a{color:#B9BEC6}
     });
     document.getElementById('lb-fechar').addEventListener('click', fechar);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
-  })();
-
-  // ============ BARRA FIXA (aparece depois do hero, some nos planos) ============
-  (function () {
-    var barra = document.getElementById('barra-fixa'), hero = document.querySelector('.hero'), planos = document.getElementById('planos');
-    if (!barra || !('IntersectionObserver' in window)) return;
-    var passouHero = false, naOferta = false;
-    function atualiza() { barra.classList.toggle('on', passouHero && !naOferta); }
-    new IntersectionObserver(function (e) { passouHero = !e[0].isIntersecting; atualiza(); }).observe(hero);
-    new IntersectionObserver(function (e) { naOferta = e[0].isIntersecting; atualiza(); }, { threshold: .1 }).observe(planos);
   })();
 </script>
 </body>
