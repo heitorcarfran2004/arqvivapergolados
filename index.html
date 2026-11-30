@@ -268,11 +268,11 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .receber .caixa{background:#fff;border-radius:28px;padding:26px 20px 24px;box-shadow:var(--sombra);max-width:640px;margin:26px auto 0}
 .receber .checks{margin-top:4px}
 .receber .checks b{color:var(--grafite)}
-.duas-pg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.ver-pg{position:relative;display:block;border:0;padding:0;background:var(--creme);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:left;font-family:var(--fonte);
+.duas-pg{display:grid;gap:14px;margin-top:22px}
+.ver-pg{position:relative;display:block;background:var(--creme);border-radius:14px;overflow:hidden;text-align:left;
   box-shadow:0 0 0 2px var(--linha)}
-.ver-pg img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top left}
-.ver-pg .leg{display:block;padding:9px 10px 4px;font-weight:700;font-size:13.5px;color:var(--grafite);line-height:1.25}
+.ver-pg img{width:100%;height:auto}
+.ver-pg .leg{display:block;padding:10px 12px 11px;font-weight:700;font-size:13.5px;color:var(--grafite);line-height:1.25}
 .ver-pg .toque{display:flex;align-items:center;gap:6px;margin:4px 10px 11px;font-weight:700;font-size:12.5px;color:#fff;background:var(--verde);
   padding:7px 10px;border-radius:999px;width:max-content;max-width:calc(100% - 20px)}
 .ver-pg .toque svg{width:15px;height:15px}
@@ -284,6 +284,7 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .bonus{background:#fff;border:2px dashed #B9D8C3;border-radius:26px;padding:34px 20px 22px;text-align:center;position:relative}
 .bonus .num{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;font-weight:800;font-size:13px;letter-spacing:.8px;
   text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.capa-img{width:230px;max-width:80%;margin:-8px auto 8px}
 .capa{width:150px;aspect-ratio:3/4;margin:0 auto 16px;border-radius:6px 10px 10px 6px;position:relative;overflow:hidden;color:#fff;text-align:left;
   padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:8px 10px 22px rgba(0,0,0,.28), inset 6px 0 0 rgba(0,0,0,.22)}
 .capa::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 12px)}
@@ -305,14 +306,15 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
 /* ============ PLANOS ============ */
 .planos-grid{display:grid;gap:22px;margin-top:26px;align-items:start}
 .plano{background:#fff;border-radius:26px;padding:26px 20px 24px;box-shadow:var(--sombra);text-align:center;position:relative}
-.plano .nome{font-weight:800;font-size:14px;letter-spacing:2.2px;text-transform:uppercase;color:var(--grafite)}
+.plano .nome{font-weight:800;font-size:28px;line-height:1.15;letter-spacing:1.4px;text-transform:uppercase;color:var(--grafite)}
 .plano .mock{position:relative;height:150px;margin:16px auto 6px;max-width:290px}
+.plano.top .mock{margin-bottom:62px}
 .plano .mock img{position:absolute;width:62%;border-radius:5px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.18)}
 .plano .mock .m1{left:0;top:18px;transform:rotate(-6deg)}
 .plano .mock .m2{right:0;top:18px;transform:rotate(6deg)}
 .plano .mock .m3{left:19%;top:0;z-index:2}
-.plano .mock .capinhas{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:3}
-.plano .mock .capinhas i{width:30px;height:40px;border-radius:2px 4px 4px 2px;box-shadow:2px 3px 8px rgba(0,0,0,.3)}
+.plano .mock .capinhas{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;z-index:3}
+.plano .mock .capinhas img{position:static;transform:none;border:0;border-radius:0;box-shadow:none;width:74px;height:auto;margin:0 -6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
 .plano .voce{font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--cinza);margin:18px 0 12px}
 .plano .checks{text-align:left;max-width:340px;margin:0 auto}
 .plano .checks li{font-size:15px}
@@ -569,16 +571,14 @@ footer a{color:#B9BEC6}
         <li><span><b>PDF</b> pra abrir no celular, mostrar pro carpinteiro ou imprimir</span></li>
       </ul>
       <div class="duas-pg">
-        <button class="ver-pg" type="button" data-zoom="img/paginas/P16-1.webp" data-legenda="Projeto 016 · Página 1, o projeto">
+        <div class="ver-pg">
           <img src="img/carrossel/P16-1.webp" width="760" height="507" alt="Página 1 do projeto 016" loading="lazy">
           <span class="leg">Página 1 · O projeto</span>
-          <span class="toque"><svg class="ico"><use href="#i-lupa"/></svg>Ver inteira</span>
-        </button>
-        <button class="ver-pg" type="button" data-zoom="img/paginas/P16-2.webp" data-legenda="Projeto 016 · Página 2, a ficha de execução">
+        </div>
+        <div class="ver-pg">
           <img src="img/carrossel/P16-2.webp" width="760" height="507" alt="Página 2 do projeto 016" loading="lazy">
           <span class="leg">Página 2 · Ficha de execução</span>
-          <span class="toque"><svg class="ico"><use href="#i-lupa"/></svg>Ver inteira</span>
-        </button>
+        </div>
       </div>
       <div class="chips"><span>PDF pra celular e computador</span><span>Pode imprimir</span><span>Envio imediato</span></div>
     </div>
@@ -596,28 +596,28 @@ footer a{color:#B9BEC6}
     <div class="bonus-lista">
       <div class="bonus">
         <span class="num">Bônus 01</span>
-        <div class="capa c1"><svg class="ico ci"><use href="#i-flor"/></svg><b>Trepadeiras pro pergolado</b><small>Qual planta pôr em cada pilar, no sol e na sombra</small></div>
+        <img class="capa-img" src="img/bonus/bonus-1.webp" width="640" height="536" alt="Capa do bônus Guia das Trepadeiras" loading="lazy">
         <h3>Guia das Trepadeiras</h3>
         <p>Primavera, tumbérgia, sapatinho-de-judia e outras: qual cresce rápido, qual aguenta sol forte e como conduzir no pilar.</p>
         <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
       </div>
       <div class="bonus">
         <span class="num">Bônus 02</span>
-        <div class="capa c2"><svg class="ico ci"><use href="#i-planilha"/></svg><b>Planilha do orçamento</b><small>Preencha as medidas e veja quanto vai gastar</small></div>
+        <img class="capa-img" src="img/bonus/bonus-2.webp" width="640" height="614" alt="Capa do bônus Planilha de Orçamento do Pergolado" loading="lazy">
         <h3>Planilha de Orçamento do Pergolado</h3>
         <p>Coloque o preço da madeira na sua cidade e veja o total do material e da mão de obra antes de chamar alguém.</p>
         <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
       </div>
       <div class="bonus">
         <span class="num">Bônus 03</span>
-        <div class="capa c3"><svg class="ico ci"><use href="#i-telhado"/></svg><b>Coberturas que não molham</b><small>Policarbonato, vidro e telha, com preço</small></div>
+        <img class="capa-img" src="img/bonus/bonus-3.webp" width="640" height="622" alt="Capa do bônus Guia das Coberturas" loading="lazy">
         <h3>Guia das Coberturas</h3>
         <p>Policarbonato, vidro laminado, telha sanduíche e telha de barro: o que esquenta, o que faz barulho, o caimento e o preço de cada uma.</p>
         <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
       </div>
       <div class="bonus">
         <span class="num">Bônus 04</span>
-        <div class="capa c4"><svg class="ico ci"><use href="#i-pincel"/></svg><b>Madeira que dura</b><small>Stain, verniz e cupim: a manutenção certa</small></div>
+        <img class="capa-img" src="img/bonus/bonus-4.webp" width="640" height="549" alt="Capa do bônus Guia de Manutenção da Madeira" loading="lazy">
         <h3>Guia de Manutenção da Madeira</h3>
         <p>Quando passar stain, como evitar cupim e o que fazer pra madeira não rachar nem apodrecer no pé.</p>
         <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
@@ -637,11 +637,7 @@ footer a{color:#B9BEC6}
     <div class="planos-grid">
       <div class="plano">
         <div class="nome">Plano básico</div>
-        <div class="mock">
-          <img class="m1" src="img/carrossel/P06-1.webp" width="760" height="507" alt="" loading="lazy">
-          <img class="m2" src="img/carrossel/P26-1.webp" width="760" height="507" alt="" loading="lazy">
-          <img class="m3" src="img/carrossel/P01-1.webp" width="760" height="507" alt="Páginas do e-book" loading="lazy">
-        </div>
+        
         <div class="voce">Você recebe</div>
         <ul class="checks">
           <li>50 Projetos de Pergolado de Madeira</li>
@@ -663,7 +659,7 @@ footer a{color:#B9BEC6}
           <img class="m1" src="img/carrossel/P12-1.webp" width="760" height="507" alt="" loading="lazy">
           <img class="m2" src="img/carrossel/P38-1.webp" width="760" height="507" alt="" loading="lazy">
           <img class="m3" src="img/carrossel/P16-1.webp" width="760" height="507" alt="Páginas do e-book e os 4 bônus" loading="lazy">
-          <div class="capinhas"><i style="background:#2E5E3E"></i><i style="background:#2A3444"></i><i style="background:#8A4B26"></i><i style="background:#5B4A2E"></i></div>
+          <div class="capinhas"><img src="img/bonus/bonus-1.webp" width="640" height="536" alt="" loading="lazy"><img src="img/bonus/bonus-2.webp" width="640" height="614" alt="" loading="lazy"><img src="img/bonus/bonus-3.webp" width="640" height="622" alt="" loading="lazy"><img src="img/bonus/bonus-4.webp" width="640" height="549" alt="" loading="lazy"></div>
         </div>
         <div class="voce">Você recebe</div>
         <ul class="checks">
