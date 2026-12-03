@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- LP "50 Projetos Prontos de Pergolado de Madeira" (slug pergolados-madeira). PT-BR, mobile primeiro, Meta Ads.
      v2 de 30/11/2026, refeita pelo pedido do Heitor (identidade clara inspirada em guiatreinamentos.online/area-gourmet).
-     Ordem: faixa > hero > prévia (2 carrosséis) > dores > antes e depois > benefícios > o que você recebe > bônus >
+     Ordem: faixa > hero > prévia (2 carrosséis) > dores > antes e depois > benefícios > o que você recebe > bônus > depoimentos >
      planos (17,90 e 27,90) > garantia > FAQ > preço final.
      Imagens: páginas REAIS do entregável (img/carrossel, img/paginas) e antes/depois gerado no Flow (img/antes-depois).
      Regerar: node _geracao/imagens-v2.cjs -->
@@ -300,6 +300,12 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .bonus .val{display:inline-block;margin-top:14px;border:2px solid var(--verde-cl);border-radius:999px;padding:7px 18px;font-weight:700;font-size:14.5px;color:var(--verde)}
 .bonus .val s{color:var(--terra);font-weight:600;margin-right:6px}
 .bonus .so{display:block;font-size:12.5px;color:#8A8F96;margin-top:8px}
+.depo{background:#fff}
+.depo-lista{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin:24px -20px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.depo-lista::-webkit-scrollbar{display:none}
+.depo-lista img{flex:0 0 72%;max-width:300px;height:auto;border-radius:18px;box-shadow:0 8px 24px rgba(31,41,55,.14);scroll-snap-align:center;border:1px solid #E5E7EB}
+.depo .dica{text-align:center;font-size:13.5px;color:#8A8F96;margin-top:6px}
+@media(min-width:900px){.depo-lista{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:28px 0 0;padding:0;gap:22px}.depo-lista img{max-width:none;width:100%}.depo .dica{display:none}}
 .total-bonus{text-align:center;font-weight:700;font-size:17px;margin-top:24px;color:var(--grafite)}
 .total-bonus em{font-style:normal;color:var(--verde)}
 
@@ -618,6 +624,25 @@ footer a{color:#B9BEC6}
       </div>
     </div>
     <p class="total-bonus">Total em bônus: R$ 79,60 · Hoje: <em>grátis no plano completo</em></p>
+  </div>
+</section>
+
+<!-- ============ 7b. DEPOIMENTOS (prints do WhatsApp, 03/12) ============ -->
+<section class="depo" id="depoimentos">
+  <div class="wrap">
+    <div class="centro">
+      <span class="sobretitulo">Quem já montou o seu</span>
+      <h2>Veja o que nossos <em>clientes estão dizendo</em></h2>
+    </div>
+    <div class="depo-lista">
+      <img src="img/depoimentos/depo-1.webp" width="600" height="1040" alt="Depoimento de cliente no WhatsApp 1" loading="lazy">
+      <img src="img/depoimentos/depo-2.webp" width="600" height="1038" alt="Depoimento de cliente no WhatsApp 2" loading="lazy">
+      <img src="img/depoimentos/depo-3.webp" width="600" height="1042" alt="Depoimento de cliente no WhatsApp 3" loading="lazy">
+      <img src="img/depoimentos/depo-4.webp" width="600" height="1036" alt="Depoimento de cliente no WhatsApp 4" loading="lazy">
+      <img src="img/depoimentos/depo-5.webp" width="600" height="1066" alt="Depoimento de cliente no WhatsApp 5" loading="lazy">
+      <img src="img/depoimentos/depo-6.webp" width="600" height="1066" alt="Depoimento de cliente no WhatsApp 6" loading="lazy">
+    </div>
+    <p class="dica">Arraste para o lado para ver mais 👉</p>
   </div>
 </section>
 
