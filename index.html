@@ -18,7 +18,7 @@
        2. CHECKOUTS   -> window.CHECKOUT_URL (básico) e window.CHECKOUT_COMPLETO
        3. PIXEL META  -> window.PIXEL_META_ID
        4. UTMIFY      -> window.UTMIFY_ID (enquanto tiver TROCAR, o pixel da UTMify não carrega)
-       5. SAÍDA       -> window.LINK_SAIDA (back redirect; vazio = desligado). O de R$ 9,90 é https://pay.wiapy.com/3G_-ctsqmx
+       5. SAÍDA       -> window.LINK_SAIDA (back redirect; vazio = desligado). Vai para /promo, cujo botão é o checkout de R$ 9,90 https://pay.wiapy.com/3G_-ctsqmx
        6. FAIXA       -> o texto de urgência do topo (procure "faixa-topo")
      ============================================================ -->
 <script>
@@ -28,7 +28,7 @@
   window.CHECKOUT_COMPLETO = 'https://pay.wiapy.com/FI-fZEx4r';
   window.PIXEL_META_ID = '30008683378737290';
   window.UTMIFY_ID = 'TROCAR-UTMIFY-ID';
-  window.LINK_SAIDA = '';
+  window.LINK_SAIDA = '/promo';   // back redirect: página de saída com o R$ 9,90 (o checkout de 9,90 fica no botão dela)
 </script>
 
 <!-- Pixel da Meta -->

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- ============================================================
+     PÁGINA DE SAÍDA (back redirect da index, script padrão da UTMify).
+     NÃO colocar back redirect aqui: daria loop infinito.
+     Botão = oferta "Back Redirect" de R$ 9,90 do checkout único (entrega o completo).
+     ============================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espera! 50 Projetos de Pergolado de Madeira por R$ 9,90</title>
+<meta name="theme-color" content="#C2562F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%232E7D4F%22/%3E%3Cpath d=%22M14 22h36M14 30h36M20 22v28M44 22v28%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+
+<!-- Pixel da Meta (Pergolados) -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '30008683378737290');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=30008683378737290&ev=PageView&noscript=1" alt=""></noscript>
+<!-- UTMify: repasse das UTMs para o checkout -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-800-latin.woff2" crossorigin>
+<style>
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(fonts/poppins-400-latin.woff2) format("woff2")}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url(fonts/poppins-600-latin.woff2) format("woff2")}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(fonts/poppins-700-latin.woff2) format("woff2")}
+@font-face{font-family:'Poppins';font-weight:800;font-display:swap;src:url(fonts/poppins-800-latin.woff2) format("woff2")}
+:root{--verde:#2E7D4F;--verde-esc:#1F5E3A;--verde-cl:#E3F1E7;--terra:#C2562F;--terra-esc:#A6451F;--terra-cl:#F8E6DC;
+  --grafite:#1F2430;--tinta:#23272F;--cinza:#646A73;--linha:#E6DED2;--creme:#F4EFE7;--madeira:#C99A5B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.alerta{background:var(--terra);color:#fff;text-align:center;font-weight:700;font-size:14px;padding:11px 14px}
+.pisca{display:inline-block;animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.wrap{max-width:520px;margin:0 auto;padding:26px 16px 34px}
+.hero{background:var(--verde-esc);padding:26px 16px 70px;text-align:center}
+.hero h1{font-size:34px;line-height:1.1;font-weight:800;color:#fff}.hero h1 span{color:#FFC879}
+.hero p{margin:12px auto 0;max-width:480px;color:#E3F1E7;font-size:15.5px}
+.wrap{margin-top:-56px !important;padding-top:0 !important}
+.topo{text-align:center}
+.topo h1{font-size:32px;line-height:1.1;font-weight:800;color:var(--grafite)}
+.topo h1 span{display:block;color:var(--terra)}
+.topo p{margin-top:12px;color:var(--cinza);font-size:15.5px}
+.card{position:relative;background:#fff;border:3px solid var(--verde);border-radius:24px;padding:34px 20px 24px;margin-top:30px;text-align:center;box-shadow:0 18px 44px rgba(31,36,48,.14)}
+.selo{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--verde);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;padding:6px 16px;border-radius:999px}
+.card h2{font-size:21px;line-height:1.2;font-weight:800;color:var(--grafite)}
+.mock{position:relative;height:178px;max-width:300px;margin:18px auto 4px}
+.mock .pg{position:absolute;width:42%;top:4px;border-radius:4px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.mock .p1{left:2%;transform:rotate(-7deg)}.mock .p2{right:2%;transform:rotate(7deg)}.mock .p3{left:29%;top:0;z-index:2}
+.capas{position:relative;z-index:3;display:flex;justify-content:center;gap:4px;margin:-46px auto 8px}
+.capas img{width:17%;max-width:62px;border-radius:3px 6px 6px 3px;box-shadow:-2px 6px 14px rgba(0,0,0,.35)}
+.capas img:nth-child(1){transform:rotate(-6deg) translateY(5px)}.capas img:nth-child(2){transform:rotate(-2deg)}
+.capas img:nth-child(3){transform:rotate(2deg)}.capas img:nth-child(4){transform:rotate(6deg) translateY(5px)}
+.de{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:16px;color:var(--cinza)}
+.de s{color:var(--terra);font-weight:600}
+.economize{background:var(--terra-cl);color:var(--terra-esc);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.preco{font-size:64px;line-height:1;font-weight:800;color:var(--verde);margin-top:6px}
+.preco small{font-size:26px;vertical-align:18px;margin-right:4px}
+.avista{font-size:13.5px;color:var(--cinza);margin-top:4px}
+.timer{margin:16px auto 0;background:var(--grafite);color:#fff;border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:600}
+.timer b{color:#FFC879;font-size:18px;font-variant-numeric:tabular-nums}
+.inclui{list-style:none;text-align:left;margin:20px 0 0;display:grid;gap:9px;font-size:15px}
+.inclui li{display:flex;gap:10px;align-items:flex-start}
+.ck{flex:0 0 22px;height:22px;border-radius:50%;background:var(--verde);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tit-bonus{margin:20px 0 10px;font-weight:800;font-size:16px;color:var(--terra)}
+.bonus{list-style:none;text-align:left;display:grid;gap:8px;font-size:14.5px}
+.bonus li{background:var(--creme);border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;gap:10px}
+.bonus li s{color:var(--terra);white-space:nowrap}
+.bgrade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bgrade figure{margin:0}.bgrade img{width:100%;border-radius:4px 7px 7px 4px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.bgrade figcaption{font-size:11.5px;line-height:1.3;color:var(--cinza);margin-top:6px}
+.vitrine{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:26px -16px 0;padding:6px 16px}
+.vitrine::-webkit-scrollbar{display:none}
+.vitrine figure{flex:0 0 260px;margin:0}.vitrine img{border-radius:6px;box-shadow:0 8px 18px rgba(31,36,48,.16)}
+.leg-vit{text-align:center;font-size:13px;color:var(--cinza);margin-top:10px}
+.btn{display:block;margin-top:22px;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:18px 14px;border-radius:16px;box-shadow:0 10px 24px rgba(46,125,79,.35);animation:pulsa 1.6s infinite}
+@keyframes pulsa{50%{transform:scale(1.035)}}
+.selos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12.5px;color:var(--cinza)}
+.garantia{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:18px;margin-top:22px}
+.escudo{flex:0 0 66px;height:66px;border-radius:50%;background:var(--verde-cl);color:var(--verde);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.escudo b{font-size:26px;font-weight:800}.escudo span{font-size:11px;font-weight:700}
+.garantia h3{font-size:16px;color:var(--grafite)}.garantia p{font-size:14px;color:var(--cinza);margin-top:2px}
+footer{text-align:center;font-size:12px;color:#8A8F96;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){.btn,.pisca{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="alerta"><span class="pisca">⚠️</span> Não feche esta página ou você perde o desconto</div>
+
+<div class="hero">
+  <h1>Espera! <span>Não vá embora ainda</span></h1>
+  <p>Antes de sair, liberamos o material completo <b>por menos</b>. Esse valor não aparece em nenhum outro lugar do site e some quando você fechar esta página.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <span class="selo">Oferta exclusiva de saída</span>
+    <h2>50 Projetos de Pergolado de Madeira<br>+ os 4 bônus</h2>
+
+
+    <div class="de"><s>R$ 27,90</s><span class="economize">Economize R$ 18</span></div>
+    <div class="preco"><small>R$</small>9,90</div>
+    <p class="avista">pagamento único · acesso vitalício</p>
+
+    <div class="timer">⏱ Esta oferta expira em: <b id="relogio">10:00</b></div>
+
+    <ul class="inclui">
+      <li><span class="ck">✓</span><span>Os <b>50 projetos completos</b>: encostados, cobertos, de garagem, gourmet, de piscina, japonês, de pallet e mais</span></li>
+      <li><span class="ck">✓</span><span>Medidas, o que comprar e quanto custa em cada projeto</span></li>
+      <li><span class="ck">✓</span><span>Tabela de corte, como prender e qual madeira usar</span></li>
+      <li><span class="ck">✓</span><span>PDF pra abrir no celular, no computador ou levar pro carpinteiro</span></li>
+      <li><span class="ck">✓</span><span>Entrega imediata e acesso vitalício</span></li>
+    </ul>
+
+    <div class="tit-bonus">🎁 Os 4 bônus continuam inclusos</div>
+    <div class="bgrade">
+      <figure><img src="img/bonus/bonus-1.webp" width="640" height="536" alt="Capa do bônus Guia das Trepadeiras"><figcaption>Guia das trepadeiras</figcaption></figure>
+      <figure><img src="img/bonus/bonus-2.webp" width="640" height="614" alt="Capa do bônus Planilha de Orçamento"><figcaption>Planilha de orçamento</figcaption></figure>
+      <figure><img src="img/bonus/bonus-3.webp" width="640" height="622" alt="Capa do bônus Guia das Coberturas"><figcaption>Guia das coberturas</figcaption></figure>
+      <figure><img src="img/bonus/bonus-4.webp" width="640" height="549" alt="Capa do bônus Guia de Manutenção da Madeira"><figcaption>Manutenção da madeira</figcaption></figure>
+    </div>
+
+    <a href="https://pay.wiapy.com/3G_-ctsqmx" class="btn ir-checkout">QUERO TUDO POR R$ 9,90</a>
+    <div class="selos"><span>🔒 Compra segura</span><span>⚡ Entrega imediata</span><span>🛡️ Risco zero</span></div>
+  </div>
+
+  <div class="garantia">
+    <div class="escudo"><b>7</b><span>dias</span></div>
+    <div>
+      <h3>O risco continua sendo nosso</h3>
+      <p>Abra o material e escolha o seu projeto. Se em 7 dias achar que não era pra você, o valor volta inteiro. Sem perguntas.</p>
+    </div>
+  </div>
+  <div class="vitrine" id="vitrine">
+    <figure><img src="img/paginas/P01-1.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P01-2.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P07-1.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P07-2.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P12-1.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P12-2.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P16-1.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P16-2.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P19-1.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P19-2.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P03-1.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P03-2.webp" width="1280" height="853" alt="Página real do material" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P01-1.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P01-2.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P07-1.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P07-2.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P12-1.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P12-2.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P16-1.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P16-2.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P19-1.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P19-2.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P03-1.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P03-2.webp" width="1280" height="853" alt="" loading="lazy"></figure>
+  </div>
+  <p class="leg-vit">Páginas reais do material: o projeto com medidas e a ficha de execução de cada pergolado</p>
+</div>
+
+<footer>Material digital de uso pessoal. A reprodução ou revenda dos arquivos não é autorizada.</footer>
+
+<script>
+  // UTMs da URL vão junto para o checkout
+  (function () {
+    var q = new URLSearchParams(location.search);
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      var u = new URL(a.href);
+      q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      a.href = u.toString();
+    });
+  })();
+  // vitrine deslizando sozinha (mesma mecânica das outras páginas de back)
+  (function () {
+    var t = document.getElementById('vitrine'), arr = false, ac = 0;
+    if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function q() { if (!arr) { ac += 0.4; if (ac >= 1) { var p = Math.floor(ac); ac -= p; t.scrollLeft += p; } if (t.scrollLeft >= t.scrollWidth / 2) t.scrollLeft -= t.scrollWidth / 2; } requestAnimationFrame(q); }
+    ['pointerdown', 'touchstart'].forEach(function (e) { t.addEventListener(e, function () { arr = true; }, { passive: true }); });
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'mouseleave'].forEach(function (e) { t.addEventListener(e, function () { arr = false; }, { passive: true }); });
+    requestAnimationFrame(q);
+  })();
+  // contagem de 10 min (trava em 00:00, a oferta não some)
+  (function () {
+    var el = document.getElementById('relogio'), resta = 600;
+    setInterval(function () {
+      if (resta > 0) resta--;
+      el.textContent = String(Math.floor(resta / 60)).padStart(2, '0') + ':' + String(resta % 60).padStart(2, '0');
+    }, 1000);
+  })();
+</script>
+</body>
+</html>
